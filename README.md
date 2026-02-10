@@ -3,7 +3,6 @@
 An 80s-inspired smart home control panel built with **Pygame** and the **Govee Developer API**. Neon glow, VHS fonts, the aesthetics of 1985, commanding your modern smart lights.
 
 ![Screenshot](screenshots/demo_2.png)
-![Screenshot](screenshots/demo_screenshot.png)
 
 ---
 
@@ -65,10 +64,8 @@ python main.py
 Your key is saved to `.api_key` (git-ignored) so you won't need to re-enter it next time.
 
 ## Screenshots
+![Screenshot](screenshots/demo_screenshot.png)
 
-> **TODO:** Add a screenshot of the app here.
->
-> Place your screenshot at `screenshots/app_screenshot.png` and it will render above automatically.
 
 ## Project Structure
 
