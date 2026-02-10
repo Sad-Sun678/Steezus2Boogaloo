@@ -8,7 +8,7 @@ An 80s-inspired smart home control panel built with **Pygame** and the **Govee D
 
 ## Features
 
-- **Retro 80s UI** -- Dark purple palette with neon pink, cyan, and purple accents. CRT scanline overlay. VHS-style bitmap font. Hover glow effects on every control.
+- **Retro 80s UI** -- Dark purple palette with neon pink, cyan, and purple accents. CRT scanline overlay. VHS-style bitmap font. 
 - **Device Sidebar** -- All detected Govee devices listed in a clickable left panel with selection highlighting and live on/off status dots.
 - **Full Light Control** -- Power on/off, brightness presets (10%-100%), 12 color presets, and 5 color temperature presets (2000K-6500K).
 - **Live API Feedback** -- Status bar at the bottom shows command results as they come back from the Govee API.
