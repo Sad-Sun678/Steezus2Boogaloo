@@ -16,6 +16,7 @@ class SmartDeviceAPI:
 
     def get_response(self):
         response = requests.get(self.URL, headers=self.headers)
+        response.raise_for_status()
         data = response.json()
         return data
     def show_raw_response(self):
@@ -47,7 +48,14 @@ class DeviceMessenger:
         }
 
         r = requests.put(self.URL, json=payload, headers=self.headers)
-        return r.json()
+        if r.status_code == 429:
+            return {"code": 429, "message": "Rate limited -- wait a moment"}
+        if not r.text.strip():
+            return {"code": r.status_code, "message": "Empty response from API"}
+        try:
+            return r.json()
+        except requests.exceptions.JSONDecodeError:
+            return {"code": r.status_code, "message": f"Invalid response: {r.text[:100]}"}
 
 
 class SmartDevice:
@@ -68,17 +76,24 @@ class SmartDevice:
         self.is_on = False
 
     def turn_on(self):
-        self.is_on = True
-        return self.messenger.send(
+        result = self.messenger.send(
             {"name": "turn", "value": "on"},
             self.device_mac,
             self.device_model
         )
+        if isinstance(result, dict) and result.get("code") == 200:
+            self.is_on = True
+        return result
+
     def turn_off(self):
-        self.is_on = False
-        return self.messenger.send({"name": "turn", "value": "off"},
-                                   self.device_mac,
-                                   self.device_model)
+        result = self.messenger.send(
+            {"name": "turn", "value": "off"},
+            self.device_mac,
+            self.device_model
+        )
+        if isinstance(result, dict) and result.get("code") == 200:
+            self.is_on = False
+        return result
 
     def set_brightness(self, value):
         """Set brightness 0-100"""

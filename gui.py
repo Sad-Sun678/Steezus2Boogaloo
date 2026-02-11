@@ -178,7 +178,7 @@ class ApiKeyScreen:
         # ── input box ──────────────────────────────────────────────
         box_w, box_h = 620, 50
         box_x = cx - box_w // 2
-        box_y = sh // 2 - 14
+        box_y = sh // 2 - 20
 
         box_rect = pygame.Rect(box_x, box_y, box_w, box_h)
         pygame.draw.rect(self.screen, (20, 10, 40), box_rect, border_radius=4)
@@ -190,7 +190,7 @@ class ApiKeyScreen:
             display_text += "_"
         txt_surf = self.font_input.render(display_text, True, NEON_CYAN)
         # clip to box
-        txt_rect = txt_surf.get_rect(midleft=(box_x + 12, box_y + box_h // 2))
+        txt_rect = txt_surf.get_rect(midleft=(box_x + 12, box_y + 15 + box_h // 2))
         clip = pygame.Rect(box_x + 8, box_y + 4, box_w - 16, box_h - 8)
         self.screen.set_clip(clip)
         self.screen.blit(txt_surf, txt_rect)
@@ -311,8 +311,8 @@ class Widgets:
 
         # title bar
         title_h = 60
-        title_surface = self.font_lg.render("// DEVICES", True, NEON_CYAN)
-        title_rect = title_surface.get_rect(midleft=(padding, title_h // 2 + 4))
+        title_surface = self.font_lg.render(">> DEVICES", True, NEON_CYAN)
+        title_rect = title_surface.get_rect(midleft=(padding, title_h // 2 + 25))
 
         inner_rect = pygame.Rect(padding, title_h + padding + 6,
                                  panel_w - padding * 2,
@@ -337,7 +337,7 @@ class Widgets:
             frame_rect = pygame.Rect(x, y, inner_rect.width, row_h)
             display_name = device.device_name.title()
             text_surface = self.font_md.render(display_name, True, TEXT_BRIGHT)
-            text_rect = text_surface.get_rect(midleft=(x + 14, y + row_h // 2 + 2))
+            text_rect = text_surface.get_rect(midleft=(x + 14, y + 10 + row_h // 2 + 2))
 
             self.device_display_layout["devices"].append({
                 "device": device,
@@ -357,8 +357,8 @@ class Widgets:
         panel_rect = self.shapes.rect((panel_x, 0), (panel_w, panel_h))
 
         # title
-        title_surface = self.font_lg.render("// CONTROLS", True, NEON_PINK)
-        title_rect = title_surface.get_rect(midleft=(panel_x + pad, 34))
+        title_surface = self.font_lg.render(">> CONTROLS", True, NEON_PINK)
+        title_rect = title_surface.get_rect(midleft=(panel_x + pad, 52))
 
         content_y = 100
         label_to_btn = 38   # gap from section label to its buttons
@@ -701,5 +701,5 @@ class GUI:
 
         color = (*w.status_color[:3], alpha)
         txt = w.font_sm.render(w.status_message, True, color)
-        tr = txt.get_rect(midleft=(20, bar_y + bar_h // 2))
-        screen.blit(txt, tr)
+        text_rect = txt.get_rect(midleft=(20, bar_y + bar_h // 2 + 10))
+        screen.blit(txt, text_rect)
